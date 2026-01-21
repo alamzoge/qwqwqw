@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Wife?</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffe4e6;
+            font-family: 'Arial', sans-serif;
+            flex-direction: column;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .container {
+            position: relative;
+        }
+
+        .gif-container img {
+            width: 200px;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #d32f2f;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+            font-weight: bold;
+        }
+
+        #yesBtn {
+            background-color: #4caf50;
+        }
+
+        #noBtn {
+            background-color: #f44336;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="gif-container">
+            <img id="mainImage" src="https://media.tenor.com/KUdbK8fT9JAAAAAi/mochi-peach.gif" alt="Cute Cat">
+        </div>
+
+        <h1 id="question">Will you be my wife?</h1>
+
+        <div class="buttons">
+            <button class="btn" id="yesBtn" onclick="acceptLove()">Yes</button>
+            <button class="btn" id="noBtn" onclick="rejectLove()">No</button>
+        </div>
+    </div>
+
+    <script>
+        let yesButtonSize = 1.2;
+        let noClickCount = 0;
+
+        const messages = [
+            "No",
+            "Are you sure?",
+            "Really sure??",
+            "Are you positive?",
+            "Pookie please...",
+            "Just think about it!",
+            "If you say no, I will be really sad...",
+            "I will be very sad...",
+            "I will be very very very sad...",
+            "Ok fine, I will stop asking...",
+            "Just kidding, say yes please! ❤️"
+        ];
+
+        function rejectLove() {
+            noClickCount++;
+            const noBtn = document.getElementById('noBtn');
+            noBtn.innerText = messages[Math.min(noClickCount, messages.length - 1)];
+            const yesBtn = document.getElementById('yesBtn');
+            yesButtonSize *= 1.3;
+            yesBtn.style.fontSize = `${yesButtonSize}rem`;
+        }
+
+        function acceptLove() {
+            const container = document.querySelector('.container');
+            const mainImage = document.getElementById('mainImage');
+            const question = document.getElementById('question');
+            
+            document.querySelector('.buttons').style.display = 'none';
+            mainImage.src = "https://media.tenor.com/gUiu1zyxfzYAAAAi/bear-kiss-bear-kisses.gif"; 
+            
+            // تم تعديل رسالة الموافقة لتكون مناسبة أكثر
+            question.innerText = "Knew you would say yes! I love you my wife ❤️";
+            question.style.fontSize = "3rem";
+        }
+    </script>
+</body>
+</html>
